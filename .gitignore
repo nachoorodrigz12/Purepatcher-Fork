@@ -1,0 +1,25 @@
+.DS_Store
+.tmp
+
+# Dist (only the shipped artifacts below are tracked)
+Assemblies/
+!1.6/Assemblies/
+!1.7/Assemblies/
+1.7/Assemblies/*
+!1.7/Assemblies/PurePatcher.dll
+!1.7/Assemblies/PurePatcher.Annotations.dll
+!1.7/Assemblies/PurePatcher.Annotations.xml
+!1.7/Assemblies/PurePatcherReplacer.exe
+
+# Source / build intermediates and local logs
+**/.idea/
+bin/
+obj/
+**/bin/
+**/obj/
+**/publish/
+**/publish-*/
+**/TestResults/
+*.log
+**/logs/
+**.user

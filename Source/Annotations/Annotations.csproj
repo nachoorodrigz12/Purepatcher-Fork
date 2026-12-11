@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>14</LangVersion>
+    <Nullable>enable</Nullable>
+    <RootNamespace>PurePatcher.Annotations</RootNamespace>
+    <AssemblyName>PurePatcher.Annotations</AssemblyName>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <Authors>Vortex</Authors>
+    <Version>1.9.0</Version>
+    <Description>Annotations for PurePatcher, a structured assembly rewriting library for RimWorld.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageId>PurePatcher.Annotations</PackageId>
+    <PackageProjectUrl>https://github.com/realloon/PurePatcher</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/realloon/PurePatcher</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <DebugSymbols>false</DebugSymbols>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="System" />
+    <None Include="..\..\README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
+</Project>

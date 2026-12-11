@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>14</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>PurePatcherReplacer</RootNamespace>
+    <AssemblyName>PurePatcherReplacer</AssemblyName>
+    <!-- v4: self-contained single-file publish (win-x64). The helper must run when
+         RimWorld is launched from Steam with no global .NET and no DOTNET_ROOT:
+         the game's flat Waylith runtime in its root is not a standard shared
+         framework location hostfxr can resolve from Mods/, and a
+         framework-dependent apphost dies with 0x80008083 before Main.
+         Publish with: dotnet publish Source\PurePatcherReplacer\PurePatcherReplacer.csproj
+           -c Release -o <staging>   (then copy the single exe next to PurePatcher.dll)
+         TrimMode=partial is the minimum viable trimming setting if PublishTrimmed
+         is ever flipped to true (measured and dummy-tested in v4; not used by
+         default because the untrimmed compressed exe already meets the size goal). -->
+    <PublishRuntimeIdentifier>win-x64</PublishRuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
+    <TrimMode>partial</TrimMode>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- v4: no OutputPath into 1.7\Assemblies any more. A plain build is RID-specific
+         (win-x64) and would drop a win-x64\ subfolder (or the old framework-dependent
+         trio) into the mod folder. The shippable artifact is produced only by publish:
+           dotnet publish Source\PurePatcherReplacer\PurePatcherReplacer.csproj -c Release -o 1.7\Assemblies
+         which writes the single-file exe there next to PurePatcher.dll. -->
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+  </PropertyGroup>
+
+</Project>

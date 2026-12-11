@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="PurePatcher/PurePatcher.csproj" />
+  <Project Path="Annotations/Annotations.csproj" />
+  <Project Path="TestAssembly/TestAssembly.csproj" />
+  <Project Path="TestAssemblyTarget/TestAssemblyTarget.csproj" />
+  <Project Path="Tests/Tests.csproj" />
+</Solution>
